@@ -1,28 +1,31 @@
 {
-  "name": "boilerplate-login-signup-fp-details",
-  "version": "1.0.0",
-  "description": "An application for GOALS",
-  "main": "server.js",
+  "name": "mern-backend-boilerplate",
+  "version": "2.0.0",
+  "description": "Express and MongoDB API boilerplate with JWT authentication and Zod validation",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon server.js"
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test"
   },
   "author": "Akshay Sen",
   "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
   "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "color": "^4.2.1",
-    "colors": "^1.4.0",
-    "cors": "^2.8.5",
-    "dotenv": "^16.0.0",
-    "express": "^4.18.2",
-    "express-async-handler": "^1.2.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^6.2.2",
-    "react-icons": "^4.3.1"
+    "mongoose": "^9.13.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "concurrently": "^7.2.2",
-    "nodemon": "^3.1.14"
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.3.2"
   }
 }

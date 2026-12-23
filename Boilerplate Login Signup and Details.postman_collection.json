@@ -2,10 +2,49 @@
 	"info": {
 		"_postman_id": "66e47cb1-e9ea-4edb-b37a-310ba44b0dd3",
 		"name": "Boilerplate Login Signup and Details",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "11395260"
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000/api"
+		},
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "goalId",
+			"value": ""
+		},
+		{
+			"key": "recipeId",
+			"value": ""
+		}
+	],
 	"item": [
+		{
+			"name": "Health",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "{{baseUrl}}/health",
+				"auth": {
+					"type": "noauth"
+				}
+			},
+			"response": []
+		},
 		{
 			"name": "Users",
 			"item": [
@@ -14,90 +53,229 @@
 					"request": {
 						"method": "POST",
 						"header": [],
+						"url": "{{baseUrl}}/users",
+						"auth": {
+							"type": "noauth"
+						},
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Akshay123\",\r\n    \"email\": \"ak@yop.com\",\r\n    \"password\": \"123456\"\r\n}",
+							"raw": "{\n    \"name\": \"John\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
 								}
 							}
-						},
-						"url": {
-							"raw": "localhost:3000/api/users",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"api",
-								"users"
-							]
 						}
 					},
-					"response": []
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"if (pm.response.code < 300) pm.collectionVariables.set('token', pm.response.json().data.token)"
+								]
+							}
+						}
+					]
 				},
 				{
 					"name": "Login",
 					"request": {
 						"method": "POST",
 						"header": [],
-						"body": {
-							"mode": "urlencoded",
-							"urlencoded": [
-								{
-									"key": "email",
-									"value": "john@gmail.com",
-									"type": "text"
-								},
-								{
-									"key": "password",
-									"value": "123456",
-									"type": "text"
-								}
-							]
+						"url": "{{baseUrl}}/users/login",
+						"auth": {
+							"type": "noauth"
 						},
-						"url": {
-							"raw": "localhost:3000/api/users/login",
-							"host": [
-								"localhost"
-							],
-							"port": "3000",
-							"path": [
-								"api",
-								"users",
-								"login"
-							]
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"if (pm.response.code < 300) pm.collectionVariables.set('token', pm.response.json().data.token)"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Get User Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/users/me"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Goals",
+			"item": [
+				{
+					"name": "Create Goal",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": "{{baseUrl}}/goals",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"Ship it\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"if (pm.response.code < 300) pm.collectionVariables.set('goalId', pm.response.json().data._id)"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "List Goals",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/goals"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Goal",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/goals/{{goalId}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Goal",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": "{{baseUrl}}/goals/{{goalId}}",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"Shipped\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Get User Details",
+					"name": "Delete Goal",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYyMGVhMDkwODBlNmU3MTZkYzY4MmM5YSIsImlhdCI6MTY0NTg1NjQxOCwiZXhwIjoxNjQ2MTE1NjE4fQ.DfnXMtcxSP4XXGQYkbBQ_zgJoBFZ3BQ8dLLjtl5hmJQ",
-									"type": "string"
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseUrl}}/goals/{{goalId}}"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Recipes",
+			"item": [
+				{
+					"name": "Create Recipe",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": "{{baseUrl}}/recipes",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"description\": \"Toast\",\n    \"imagePath\": \"toast.png\",\n    \"ingredients\": [\n        {\n            \"name\": \"bread\",\n            \"amount\": 2\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
 								}
-							]
-						},
+							}
+						}
+					},
+					"response": [],
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"if (pm.response.code < 300) pm.collectionVariables.set('recipeId', pm.response.json().data._id)"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "List Recipes",
+					"request": {
 						"method": "GET",
 						"header": [],
-						"url": {
-							"raw": "{{local}}/api/users/me",
-							"host": [
-								"{{local}}"
-							],
-							"path": [
-								"api",
-								"users",
-								"me"
-							]
+						"url": "{{baseUrl}}/recipes"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Recipe",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/recipes/{{recipeId}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Recipe",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": "{{baseUrl}}/recipes/{{recipeId}}",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"description\": \"French toast\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
 						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Recipe",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseUrl}}/recipes/{{recipeId}}"
 					},
 					"response": []
 				}
