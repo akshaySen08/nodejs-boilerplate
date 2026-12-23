@@ -39,13 +39,13 @@ const updateGoal = asyncHandler(async (req, res) => {
     }
 
     // make sure the logged in user matches the goal user
-    if (goal.user !== req.user.id) {
+    if (goal.user.toString() !== req.user.id) {
         res.status(401)
 
         throw new Error("User not authorised")
     }
 
-    const updatedGoal = await GoalsSchema.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const updatedGoal = await GoalsSchema.findByIdAndUpdate(req.params.id, { ...req.body, user: req.user.id }, { new: true, runValidators: true });
 
     return res.status(200).json({ message: `Goal is updated id is: ${req.params.id}`, goal: updatedGoal })
 })
@@ -62,13 +62,13 @@ const deleteGoal = asyncHandler(async (req, res) => {
     }
 
     // make sure the logged in user matches the goal user
-    if (goal.user !== req.user.id) {
+    if (goal.user.toString() !== req.user.id) {
         res.status(401)
 
         throw new Error("User not authorised")
     }
 
-    await goal.remove()
+    await goal.deleteOne()
 
     return res.status(200).json({ message: `Goal is deleted id is: ${req.params.id}` })
 })

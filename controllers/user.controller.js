@@ -12,7 +12,8 @@ const loginUser = asyncHandler(async (req, res) => {
         password
     } = req.body
 
-    if (!email || !password) {
+    // reject objects such as { "$ne": null } as well as missing values
+    if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
         res.status(400)
 
         throw new Error("Please fill all the details")
@@ -48,7 +49,7 @@ const registerUser = asyncHandler(async (req, res) => {
         password
     } = req.body
 
-    if (!name || !email || !password) {
+    if (![name, email, password].every(value => typeof value === 'string' && value)) {
         res.status(400);
         throw new Error("Please add all the fields")
     }

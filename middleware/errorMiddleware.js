@@ -1,5 +1,11 @@
 const errorHandler   = (err, req, res, next) => {
-    const statusCode =  res.statusCode ? res.statusCode : 500
+    // res.statusCode is 200 unless a handler set an error status before throwing
+    let statusCode = res.statusCode !== 200 ? res.statusCode : err.statusCode || 500
+
+    // bad ids and failed schema validation are client errors
+    if (err.name === 'CastError' || err.name === 'ValidationError') {
+        statusCode = 400
+    }
 
     res.status(statusCode)
 

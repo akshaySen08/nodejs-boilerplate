@@ -21,6 +21,7 @@ app.use(express.json())
 app.use(express.urlencoded({ extended: false }))
 
 app.use('/api/goals', require('./routes/goalsRouter'))
+app.use('/api/recipe', require('./routes/recipeRouter'))
 app.use('/api/users', require('./routes/userRouter'))
 
 /* Middleware for managing errors */
